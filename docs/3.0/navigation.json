@@ -44,6 +44,10 @@
                 {
                     "page": "linking-the-visual-editor",
                     "label": "Linking to the editor"
+                },
+                {
+                    "page": "route-manifest",
+                    "label": "Route manifest"
                 }
             ]
         },

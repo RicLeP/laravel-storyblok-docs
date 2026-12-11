@@ -160,3 +160,39 @@ An array of exact URL strings or regular expressions (wrapped in `/.../`) that s
     '/\.(php|sql|exe)$/',
 ],
 ```
+
+## Route Manifest {#route-manifest}
+
+The `routes` array configures the optional cached route manifest. It is disabled by default. See the [Route manifest](route-manifest.md) page for usage, refreshing and limitations.
+
+```php
+'routes' => [
+    'enabled' => false,
+    'content_types' => null,
+    'cache' => [
+        'key' => 'storyblok.routes',
+        'ttl' => null,
+    ],
+    'failure' => 'allow',
+    'exclude' => [],
+],
+```
+
+### `enabled`
+Turns the route manifest feature on. The `ValidateStoryblokRoute` middleware does nothing when this is `false`. This key has no environment variable.
+
+### `content_types`
+`null` or an empty array includes every content type. Otherwise, only stories with the listed components are added to the manifest.
+
+### `cache`
+The `key` is the base name of the cache entry. The `ttl` is in seconds, with `null` meaning the manifest is stored forever.
+
+### `failure`
+`allow` lets requests through when there is no manifest. `deny` returns a 503 response instead.
+
+### `exclude`
+An array of `Str::is()` wildcard patterns for paths that should not be added to the manifest.
+
+```php
+'exclude' => ['/admin/*'],
+```
